@@ -1,0 +1,48 @@
+{% extends "_base.html" %}
+{% from "_macros.html" import chips with context %}
+
+{# Cinema widescreen: black letterbox bars top and bottom, the art in the middle band, a big centred title that sits
+   across the bottom bar, with score, genres and format underneath it. #}
+{% set brand_style = 'plain' %}
+{% set facts = [a.format, a.year, a.episodes_label]|select|join('  •  ') %}
+{% block style %}
+body { background: #000; color: #fff; }
+.band { position: absolute; left: 0; right: 0; top: 70px; height: 430px; overflow: hidden; }
+.band .bgimg { position: absolute; inset: -40px; width: calc(100% + 80px); height: calc(100% + 80px); object-fit: cover; filter: blur(20px) brightness(.5) saturate(1.3); }
+.band .pic { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% 25%; }
+.band .pic.cut { left: 50%; width: 560px; margin-left: -280px; object-position: center 20%; }
+.band::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(0,0,0,.9) 0, transparent 40%); }
+.top { position: absolute; left: 0; right: 0; top: 0; height: 70px; display: flex; align-items: center; justify-content: center; gap: 14px;
+       font-size: 14px; font-weight: 700; letter-spacing: .3em; text-transform: uppercase; color: rgba(255,255,255,.8); padding: 0 max(40px, var(--tl-shift, 0px)); }
+.top i { width: 7px; height: 7px; border-radius: 50%; background: var(--vivid); }
+.rule { position: absolute; left: 0; right: 0; top: 500px; height: 3px; background: var(--vivid); box-shadow: 0 0 24px var(--vivid); }
+.bottom { position: absolute; left: 0; right: 0; top: 503px; bottom: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 0 70px; }
+h1 { width: 1140px; font-weight: 700; line-height: 1.02; text-transform: uppercase; overflow-wrap: normal; letter-spacing: .02em; }
+.tlogo { max-width: 700px; max-height: 120px; width: auto; height: auto; object-fit: contain; }
+.line { margin-top: 14px; display: flex; align-items: center; gap: 16px; font-size: 16px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: rgba(255,255,255,.88); }
+.score { padding: 3px 12px; border-radius: 6px; background: #f5b301; color: #111; font-family: var(--font-head); font-size: 17px; letter-spacing: 0; }
+.line b { color: var(--vivid); }
+.bottom > div:not(.line) { justify-content: center; margin: 12px 0 0 !important; }
+{% endblock %}
+
+{% block body %}
+<div class="top">{% if a.studio %}{{ a.studio }}{% endif %}{% if a.studio and a.season_line %}<i></i>{% endif %}{% if a.season_line %}{{ a.season_line }}{% endif %}</div>
+<div class="band">
+  <img class="bgimg" src="{{ a.art }}">
+  <img class="pic{{ '' if a.art_wide else ' cut' }}" src="{{ a.art }}">
+</div>
+<div class="rule"></div>
+<div class="bottom">
+  {% if a.title_logo %}<img class="tlogo" src="{{ a.title_logo }}" alt="{{ a.title }}">
+  {% else %}<h1 id="t">{{ a.title }}</h1>{% endif %}
+  <div class="line">
+    {% if a.score10 %}<span class="score">★ {{ a.score10 }}</span>{% endif %}
+    <span>{% for g in (a.genres4 or a.genres)[:3] %}{% if not loop.first %} <b>/</b> {% endif %}{{ g }}{% endfor %}</span>
+    {% if facts %}<span><b>•</b> {{ facts }}</span>{% endif %}
+  </div>
+  {{ chips(a.badges, 13) }}
+</div>
+<script>
+window.__fit = () => { const t = document.getElementById('t'); if (t) window.fitTitle(t, 1, 72, 30); };
+</script>
+{% endblock %}

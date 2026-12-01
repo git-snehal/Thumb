@@ -231,7 +231,7 @@ async def main():
     d = datas(photo.reply_markup)
     print("banner buttons:", len(d), "| styled:", photo.reply_markup.inline_keyboard[0][0].text)
     assert any(x.startswith("c:42:163134:template1:menu") for x in d) and any(x.startswith("f:") for x in d)
-    assert sum(x.startswith("t:") for x in d) == 16, "16 templates expected (15 + special)"
+    assert sum(x.startswith("t:") for x in d) == 19, "19 templates expected (18 + special)"
     assert any(x.startswith("t:42:163134:special") for x in d)
     assert len(photo.photo.data) > 20_000
 
@@ -675,7 +675,7 @@ async def main():
     sheet = next(c for c in session.calls if type(c).__name__ == "SendPhoto")
     grid_img = Image.open(io.BytesIO(sheet.photo.data))
     nums = [b for row in sheet.reply_markup.inline_keyboard for b in row]
-    assert grid_img.width == 3 * 640 + 4 * 18 and len(nums) == 16, (grid_img.size, len(nums))
+    assert grid_img.width == 3 * 640 + 4 * 18 and len(nums) == 19, (grid_img.size, len(nums))
     assert nums[0].text == "1" and nums[0].callback_data.startswith("t:42:163134:") and "all designs" in sheet.caption.lower() or "ᴀʟʟ ᴅᴇꜱɪɢɴꜱ" in sheet.caption
     print("preview grid:", grid_img.size, f"{len(sheet.photo.data) // 1024} KB,", len(nums), "designs")
     open("/tmp/grid_test.jpg", "wb").write(sheet.photo.data)

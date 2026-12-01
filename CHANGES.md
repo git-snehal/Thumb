@@ -1,3 +1,6 @@
+## Unreleased
+- Three new designs: Poster 14 (split accent panel), Poster 15 (frosted glass card with star rating), Poster 16 (cinema letterbox with centred title).
+
 
 Also in 2.2.0
 - Three new designs: Poster 11 (cinematic title card), Poster 12 (cover + rating ring), Poster 13 (bold thumbnail).

@@ -15,7 +15,7 @@
 ---
 
 <p align="center">
-  <i>Switch between 13 distinct layouts instantly using inline buttons with message updates in place. Customize your brand text or logo, pick corners, select fonts, and create high-definition posters.</i>
+  <i>Switch between 16 distinct layouts instantly using inline buttons with message updates in place. Customize your brand text or logo, pick corners, select fonts, and create high-definition posters.</i>
 </p>
 
 ---
@@ -36,7 +36,7 @@
 
 ## ✨ Key Features
 
-* **13 Layout Options:** Switch between Template 1, Poster 1 (v2 dark / v3 mirrored), Posters 2 through 10, and the fully loaded **Special Design**.
+* **16 Layout Options:** Switch between Template 1, Poster 1 (v2 dark / v3 mirrored), Posters 2 through 16, and the fully loaded **Special Design**.
 * **TMDB Backup Source:** If AniList fails or lacks a title, the bot automatically falls back to TMDB for metadata and HD backdrops.
 * **Live Customization:** Edit synopses, genres, season titles, and episode labels per-anime and per-user.
 * **HD Exports:** Generates standard views alongside sharp 2560x1440 PNG files.

@@ -372,7 +372,7 @@ def test_every_plain_template_renders_with_and_without_extras():
 
 def test_badges_show_on_the_designs_that_support_them():
     for f in ("template1.html", "poster2.html", "poster5.html", "poster7.html", "poster8.html", "poster9.html", "poster10.html",
-              "poster11.html", "poster12.html", "poster13.html"):
+              "poster11.html", "poster12.html", "poster13.html", "poster14.html", "poster15.html", "poster16.html"):
         marker = "ribbon" if f == "poster13.html" else "uchips"          # Poster 13 shows badges as its ribbon
         assert "1080p" in _html(f, _sample(badges=["SUB", "1080p"])), f
         assert "1080p" not in _html(f, _sample()), f
@@ -381,7 +381,7 @@ def test_badges_show_on_the_designs_that_support_them():
 
 
 def test_title_logo_replaces_text_title_with_fallback():
-    for f in ("poster9.html", "poster10.html", "poster11.html", "poster12.html"):
+    for f in ("poster9.html", "poster10.html", "poster11.html", "poster12.html", "poster14.html", "poster15.html", "poster16.html"):
         with_logo = _html(f, _sample(title_logo="data:image/png;base64,BBBB"))
         assert 'class="tlogo"' in with_logo and 'id="t"' not in with_logo
         without = _html(f, _sample(title_logo=None))
@@ -402,7 +402,7 @@ def test_poster13_splits_the_title_and_handles_logo_and_ribbon():
 
 def test_new_posters_survive_missing_data():
     bare = _sample(score10=None, star_pct=None, studio=None, genres=[], genres4=[], episodes=None, year=None)
-    for f in ("poster11.html", "poster12.html", "poster13.html"):
+    for f in ("poster11.html", "poster12.html", "poster13.html", "poster14.html", "poster15.html", "poster16.html"):
         _html(f, bare)
 
 
