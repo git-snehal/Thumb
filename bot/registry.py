@@ -32,6 +32,9 @@ DEFAULT_TEMPLATES = [
     TemplateSpec("animeposter11", "Poster 11", "poster11.html"),
     TemplateSpec("animeposter12", "Poster 12", "poster12.html"),
     TemplateSpec("animeposter13", "Poster 13", "poster13.html"),
+    TemplateSpec("animeposter14", "Poster 14", "poster14.html"),
+    TemplateSpec("animeposter15", "Poster 15", "poster15.html"),
+    TemplateSpec("animeposter16", "Poster 16", "poster16.html"),
     TemplateSpec("special", "✨ Special Design", "special.html", special=True),
 ]
 
